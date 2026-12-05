@@ -13,3 +13,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Configuración local de Claude
+.claude/

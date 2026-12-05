@@ -10,7 +10,7 @@ Este anexo indica, para cada semana, qué leer y qué imágenes usar. Todas las 
 | --- | --- | --- | --- |
 | WM | Fig. 58.1 | 917 | Términos del dolor nociceptivo y neuropático. Base para añadir el nociplástico (IASP 2017) |
 | WM | Fig. 76.1 | 1212 | Prevalencia de síntomas de dolor en un mes. Abre la discusión sobre carga de enfermedad |
-| WM | Fig. 76.2 | 1212 | Prevalencia por sexo y edad. Contrastar con datos colombianos actuales |
+| WM | Fig. 76.2 | 1212 | Prevalencia de migraña por sexo y edad (Norteamérica). Contrastar con datos colombianos actuales |
 | WM | Fig. 40.3 | 627 | Mecanismos del dolor, del tejido y psicosociales en el modelo bidireccional de discapacidad. Modelo biopsicosocial |
 
 ## Semana 2 – Neurobiología I: del nociceptor al asta dorsal
