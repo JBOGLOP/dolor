@@ -10,12 +10,24 @@ tratamiento integral» (16 semanas × 180 min). Fase 1: proyecto de aprendizaje 
 con Claude. Fase 2: se ofrece como módulo a una institución educativa.
 
 **Las instrucciones docentes están en [prompt/prompt-maestro.md](prompt/prompt-maestro.md)**
-(secciones 1 a 11). Léelas antes de producir cualquier material. Los comandos
+y en el Anexo A. Léelos antes de producir cualquier material. Los comandos
 (`CLASE n`, `DIAPOSITIVAS n`, `TALLER n`, `EVALUACIÓN n`, `AJUSTA n: …`, etc.) están en la sección 8.
 
-Pendiente: el **Anexo A – Lecturas e imágenes** (páginas PDF por semana) todavía no está en el
-repositorio; va en `prompt/anexo-a.md`. Mientras falte, toda figura y página se verifica en el
-PDF con `herramientas/figuras.py buscar` antes de citarla.
+El prompt completo son tres archivos:
+
+- [prompt/prompt-maestro.md](prompt/prompt-maestro.md): secciones 1 a 11.
+- [prompt/anexo-a.md](prompt/anexo-a.md): lecturas e imágenes por semana (páginas PDF). Las 137
+  figuras y algoritmos se verificaron contra los PDF el 2026-12-05 con
+  `herramientas/verificar_anexo.py`. Volver a correrlo si se edita el anexo.
+- [prompt/fundamento-curricular.md](prompt/fundamento-curricular.md): de dónde sale el temario
+  (no es instrucción; contexto para Jorge y para la propuesta institucional).
+
+Origen: documento «Prompt maestro – Docente de Maestría en Dolor» en claude.ai
+(https://claude.ai/artifact/V15htkFXTvmX3oZ1zTd7Jx), con tres pestañas. **Desde ahora la versión de
+trabajo es la del repositorio.**
+
+Figuras fuera del Anexo A: verificarlas en el PDF con `herramientas/figuras.py buscar` antes de
+citarlas. Ojo: en RAM el algoritmo de biorretroalimentación se titula «Biofeedback».
 
 ## Estructura
 
@@ -28,6 +40,7 @@ semanas/sNN/             Material de cada semana (ver semanas/README.md)
 prompt/                  Prompt maestro y anexos
 herramientas/rutas.py    Localiza los libros -> config/rutas_locales.json (local)
 herramientas/figuras.py  Busca texto/figuras en un libro y extrae páginas a PNG
+herramientas/verificar_anexo.py  Comprueba figuras y páginas del Anexo A contra los PDF
 privado/                 Recortes de los libros y borradores (NO se sube)
 ```
 
