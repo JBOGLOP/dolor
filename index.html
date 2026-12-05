@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dolor crónico en el adulto · Maestría en Dolor</title>
+  <meta name="description" content="Curso de 16 semanas: bases, evaluación y tratamiento integral del dolor crónico en el adulto.">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+  <header class="portada">
+    <div class="envoltura">
+      <div class="etiqueta">Maestría en Dolor · Proyecto en construcción</div>
+      <h1 id="titulo-curso">Dolor crónico en el adulto: bases, evaluación y tratamiento integral</h1>
+      <p class="bajada">Dieciséis semanas, una sesión de 180 minutos por semana. Enfoque biopsicosocial e interprofesional, con la evidencia vigente y el contexto colombiano.</p>
+    </div>
+  </header>
+
+  <main class="envoltura" id="temario">
+    <noscript><p>Activa JavaScript para ver el temario, o consulta <a href="datos/temario.json">datos/temario.json</a>.</p></noscript>
+  </main>
+
+  <footer class="envoltura">
+    Material docente. No reemplaza el juicio clínico. Toda fuente e imagen ajena se cita en cada sesión.
+  </footer>
+
+  <script>
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('datos/temario.json')
+      .then(r => r.json())
+      .then(d => {
+        const porNumero = Object.fromEntries(d.semanas.map(s => [s.n, s]));
+        const main = document.getElementById('temario');
+        main.innerHTML = d.bloques.map(b => {
+          const tarjetas = b.semanas.map(n => {
+            const s = porNumero[n];
+            const pub = s.estado === 'publicada';
+            const tag = pub ? 'a' : 'div';
+            const href = pub ? ` href="semanas/s${String(n).padStart(2, '0')}/"` : '';
+            return `<${tag} class="tarjeta"${href}>
+              <div class="num"><span>Semana ${n}</span>
+                <span class="estado ${pub ? 'publicada' : 'pendiente'}">${pub ? 'Disponible' : 'En construcción'}</span></div>
+              <h3>${esc(s.tema)}</h3>
+              <p><strong>Práctica:</strong> ${esc(s.practica)}</p>
+              <div class="chips">${s.competencias.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+            </${tag}>`;
+          }).join('');
+          const rango = b.semanas.length > 1 ? `Semanas ${b.semanas[0]}–${b.semanas.at(-1)}` : `Semana ${b.semanas[0]}`;
+          return `<h2 class="bloque-titulo">${esc(b.nombre)} <span>${rango}</span></h2><div class="rejilla">${tarjetas}</div>`;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('temario').innerHTML = '<p>No se pudo cargar el temario.</p>';
+      });
+  </script>
+</body>
+</html>

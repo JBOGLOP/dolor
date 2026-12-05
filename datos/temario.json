@@ -1,0 +1,30 @@
+{
+  "curso": "Dolor crónico en el adulto: bases, evaluación y tratamiento integral",
+  "programa": "Maestría en Dolor",
+  "bloques": [
+    {"nombre": "Bases", "semanas": [1, 2, 3, 4, 5]},
+    {"nombre": "Farmacología", "semanas": [6, 7, 8]},
+    {"nombre": "Manejo no farmacológico", "semanas": [9, 10]},
+    {"nombre": "Intervencionismo", "semanas": [11, 12, 13]},
+    {"nombre": "Síndromes clínicos", "semanas": [14, 15]},
+    {"nombre": "Rehabilitación interdisciplinaria", "semanas": [16]}
+  ],
+  "semanas": [
+    {"n": 1, "tema": "Fundamentos del dolor crónico", "competencias": ["C1", "C2"], "practica": "Clasificar 6 casos por CIE-11 y mecanismo predominante", "lecturas": "WM 76, 58, 40; SCH 1–2; PAR paso 1", "estado": "pendiente"},
+    {"n": 2, "tema": "Neurobiología I: del nociceptor al asta dorsal", "competencias": ["C1", "C4"], "practica": "«Del mecanismo al fármaco»: ubicar 8 fármacos en su blanco de la vía", "lecturas": "WM 1–4", "estado": "pendiente"},
+    {"n": 3, "tema": "Neurobiología II: sensibilización central y modulación", "competencias": ["C1", "C3"], "practica": "Examen sensitivo de cabecera entre pares", "lecturas": "WM 5–7, 11; PAR 8–9", "estado": "pendiente"},
+    {"n": 4, "tema": "Evaluación integral", "competencias": ["C2", "C3", "C8"], "practica": "Paciente estandarizado: entrevista, escalas y lista de problemas biopsicosocial", "lecturas": "WM 17, 18, 20; RAM evaluación; SCH 11", "estado": "pendiente"},
+    {"n": 5, "tema": "Dimensión psicológica y social", "competencias": ["C2", "C5", "C8"], "practica": "Análisis funcional y juego de roles: explicar el dolor sin culpar", "lecturas": "WM 14–16, 24; AMSK 3; PAR 4–7", "estado": "pendiente"},
+    {"n": 6, "tema": "Farmacología I: principios y no opioides", "competencias": ["C4"], "practica": "Prescripción segura en 4 casos con comorbilidad", "lecturas": "WM 25, 26, 29, 30, 74; RAM fármacos", "estado": "pendiente"},
+    {"n": 7, "tema": "Farmacología II: coadyuvantes y dolor neuropático", "competencias": ["C1", "C4"], "practica": "Algoritmo para neuralgia posherpética, neuropatía diabética y radiculopatía", "lecturas": "WM 31, 32, 34, 68; RAM fármacos", "estado": "pendiente"},
+    {"n": 8, "tema": "Farmacología III: opioides", "competencias": ["C4", "C8"], "practica": "Taller de rotación, desescalamiento y fórmula según la norma", "lecturas": "WM 23, 27, 28; SCH 4; RAM opiáceos", "estado": "pendiente"},
+    {"n": 9, "tema": "Manejo no farmacológico I: intervenciones psicológicas", "competencias": ["C5", "C8"], "practica": "Reestructuración cognitiva e intervención educativa de 10 minutos", "lecturas": "MOI 1–13; WM 21, 22; PAR paso 3", "estado": "pendiente"},
+    {"n": 10, "tema": "Manejo no farmacológico II: medicina física e integrativa", "competencias": ["C5", "C7"], "practica": "Prescripción de ejercicio, plan de actividad y parámetros de TENS", "lecturas": "WM 38, 40; SCH 6; MOI 11; RAM terapias", "estado": "pendiente"},
+    {"n": 11, "tema": "Intervencionismo I: seguridad y ecografía musculoesquelética", "competencias": ["C6"], "practica": "Sonoanatomía de hombro y rodilla; aguja en plano; lista de chequeo", "lecturas": "GUE 1–5, 7–9; RAM técnicas; WM 33; SCH 7", "estado": "pendiente"},
+    {"n": 12, "tema": "Intervencionismo II: columna y sistema simpático", "competencias": ["C6", "C8"], "practica": "Junta de casos: indicar (o no) un procedimiento en 5 casos de columna", "lecturas": "RAM columna y simpáticos; WM 33, 45, 65", "estado": "pendiente"},
+    {"n": 13, "tema": "Intervencionismo III: neuromodulación y terapias avanzadas", "competencias": ["C6", "C7"], "practica": "Junta interdisciplinaria: candidatura a estimulación medular", "lecturas": "WM 36, 37, 39, 45; RAM técnicas; SCH 5, 11", "estado": "pendiente"},
+    {"n": 14, "tema": "Síndromes clínicos I: musculoesquelético y nociplástico", "competencias": ["C2", "C5", "C7"], "practica": "Estaciones de casos con plan biopsicosocial completo", "lecturas": "WM 41, 43, 44, 46, 47; RAM síndromes; AMSK 4, 6–8", "estado": "pendiente"},
+    {"n": 15, "tema": "Síndromes clínicos II: neuropático, cefalea y visceral", "competencias": ["C1", "C2", "C4"], "practica": "Diagnóstico diferencial con 4 viñetas; Budapest y gradación neuropática", "lecturas": "WM 48, 51, 54, 56, 58, 61–67; RAM síndromes", "estado": "pendiente"},
+    {"n": 16, "tema": "Rehabilitación y programas interdisciplinarios; cierre", "competencias": ["C7", "C8"], "practica": "ECOE final y sustentación del proyecto", "lecturas": "SCH 8–10, 12–14; WM 40, 74; RAM rehabilitación", "estado": "pendiente"}
+  ]
+}

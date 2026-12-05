@@ -1,0 +1,15 @@
+# Libros y material protegido: NUNCA al repositorio público
+*.pdf
+*.epub
+privado/
+config/rutas_locales.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
