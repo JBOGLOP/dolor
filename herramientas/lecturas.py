@@ -10,10 +10,16 @@ Lee datos/lecturas.json y los libros (config/rutas_locales.json) y deja en priva
 Cada PDF lleva marcadores y conserva la numeración del libro: el visor muestra «WM 1210»,
 la misma página PDF que citan la clase y el Anexo A.
 
+Además copia los PDF de cada semana a Google Drive, junto a los libros:
+    <carpeta de libros>/../Lecturas/SNN - Tema/
+Así se abren con un clic desde la parte A de cada clase (enlace "drive" en datos/lecturas.json),
+también desde el celular, y solo con la cuenta del docente. --solo-local omite esta copia.
+
 Uso:
     python herramientas/lecturas.py            # todas las semanas de datos/lecturas.json
     python herramientas/lecturas.py 1 3        # solo esas semanas
     python herramientas/lecturas.py --abrir    # y abre el índice en el navegador
+    python herramientas/lecturas.py --solo-local   # sin copiar a Google Drive
 
 Requiere haber corrido antes  python herramientas/rutas.py
 privado/ está fuera de Git: nada de esto se publica (ver CLAUDE.md, «Imágenes y derechos»).
@@ -25,6 +31,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -53,10 +60,31 @@ def cargar(ruta: Path) -> dict:
     return json.loads(ruta.read_text(encoding="utf-8"))
 
 
-def libros() -> dict:
+def config() -> dict:
     if not CONFIG.exists():
         sys.exit("Falta config/rutas_locales.json: corre primero  python herramientas/rutas.py")
-    return cargar(CONFIG)["libros"]
+    return cargar(CONFIG)
+
+
+def libros() -> dict:
+    return config()["libros"]
+
+
+def carpeta_drive(n: int, tema: str) -> Path:
+    """Lecturas/SNN - Tema, al lado de la carpeta de libros (Google Drive)."""
+    limpio = re.sub(r'\s*[<>:"/\\|?*]\s*', " - ", tema).strip(" .-")
+    return Path(config()["carpeta"]).parent / "Lecturas" / f"S{n:02d} - {limpio}"
+
+
+def copiar_a_drive(n: int, tema: str, origen: Path) -> Path:
+    destino = carpeta_drive(n, tema)
+    destino.mkdir(parents=True, exist_ok=True)
+    for viejo in destino.iterdir():  # solo lo que esta herramienta copió antes
+        if viejo.is_file() and GENERADO.match(viejo.name):
+            viejo.unlink()
+    for pdf in sorted(origen.glob("*.pdf")):
+        shutil.copy2(pdf, destino / pdf.name)
+    return destino
 
 
 def abrir(codigo: str) -> pymupdf.Document:
@@ -292,6 +320,8 @@ def indice(espec: dict, temario: dict) -> Path:
         boton = (f"<a class='boton' href='s{n:02d}/S{n:02d}_paquete.pdf'>Abrir el paquete de la semana (PDF)</a>"
                  if paquete.exists() else
                  f"<p class='falta'>Sin extraer: corre  python herramientas/lecturas.py {n}</p>")
+        if semana.get("drive"):
+            boton += f"<a class='boton sec' href='{e(semana['drive'])}'>Carpeta en Google Drive</a>"
         bloques.append(f"""
 <section class="semana" id="s{n:02d}">
   <h2>Semana {n} · {e(temas.get(n, ''))}</h2>
@@ -337,6 +367,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("semanas", nargs="*", type=int, help="números de semana (por defecto, todas)")
     p.add_argument("--abrir", action="store_true", help="abrir el índice al terminar")
+    p.add_argument("--solo-local", action="store_true", help="no copiar los PDF a Google Drive")
     args = p.parse_args()
 
     espec = cargar(LECTURAS)
@@ -348,6 +379,11 @@ def main() -> None:
             sys.exit(f"La semana {n} no tiene lecturas en datos/lecturas.json.")
         print(f"Semana {n} · {temas.get(n, '')}")
         extraer_semana(n, espec["semanas"][str(n)], temas.get(n, ""))
+        if not args.solo_local:
+            destino = copiar_a_drive(n, temas.get(n, ""), SALIDA / f"s{n:02d}")
+            print(f"  Copia en Drive: {destino}")
+            if not espec["semanas"][str(n)].get("drive"):
+                print('  (falta el enlace "drive" de esta carpeta en datos/lecturas.json)')
 
     ruta = indice(espec, temario)
     print(f"\nÍndice: {ruta}")

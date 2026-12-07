@@ -2,6 +2,7 @@
   "nota": "Lecturas de la parte B (preparación previa) de cada semana. Páginas del archivo PDF, no impresas. En EPUB (PAR) se indican capítulos, porque la paginación depende del formato. Las extrae herramientas/lecturas.py a privado/lecturas/ (fuera de Git).",
   "semanas": {
     "1": {
+      "drive": "https://drive.google.com/drive/folders/1H0v3aFmrE808yZXfZ9CHS1OuzGGiolEO",
       "lecturas": [
         {
           "libro": "WM",

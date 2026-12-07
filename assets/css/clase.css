@@ -52,6 +52,8 @@
 .error { border-color: var(--error); background: var(--error-f); } .error > strong:first-child { color: var(--error); }
 .evidencia { border-color: var(--evid); background: var(--evid-f); } .evidencia > strong:first-child { color: var(--evid); }
 .colombia { border-color: var(--col); background: var(--col-f); } .colombia > strong:first-child { color: var(--col); }
+.docente { border-color: var(--hist); background: var(--hist-f); } .docente > strong:first-child { color: var(--hist); }
+.docente .nota { font-size: .85rem; color: var(--suave); }
 
 /* Antes / Hoy */
 .antes-hoy { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1rem 0; }

@@ -74,5 +74,10 @@ El repositorio y el sitio son **públicos**. Por eso:
   en `datos/temario.json`. Agregar sus lecturas de la parte B a `datos/lecturas.json` y correr
   `python herramientas/lecturas.py N` (deja el paquete en `privado/lecturas/sNN/`). En EPUB (PAR)
   se indican capítulos, no páginas: la herramienta los ubica por el texto «CHAPTER n».
+  La herramienta copia además los PDF a Google Drive (`Dolor\Lecturas\SNN - Tema`, junto a los
+  libros; carpeta privada, solo la cuenta de Jorge). Cuando Drive la sincronice, buscar el enlace
+  de esa carpeta, ponerlo como `"drive"` en `datos/lecturas.json` y en el recuadro «Para el
+  docente» de la parte A de la clase (como en `semanas/s01/`). Revisar que la carpeta no herede
+  permisos compartidos.
 - Python: usar `python` (3.14) con PyMuPDF (`import pymupdf`). En la consola usar
   `PYTHONIOENCODING=utf-8` si salen errores de codificación.
