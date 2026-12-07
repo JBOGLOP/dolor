@@ -1,0 +1,61 @@
+{
+  "nota": "Lecturas de la parte B (preparación previa) de cada semana. Páginas del archivo PDF, no impresas. En EPUB (PAR) se indican capítulos, porque la paginación depende del formato. Las extrae herramientas/lecturas.py a privado/lecturas/ (fuera de Git).",
+  "semanas": {
+    "1": {
+      "lecturas": [
+        {
+          "libro": "WM",
+          "titulo": "Cap. 76 · Epidemiología del dolor",
+          "que_leer": "Resumen, «La naturaleza de las evidencias epidemiológicas» y Fig. 76.1. El capítulo completo es opcional.",
+          "paginas": [[1210, 1212]],
+          "completo": [1210, 1226],
+          "minutos": 20,
+          "archivo": "WM76_epidemiologia"
+        },
+        {
+          "libro": "WM",
+          "titulo": "Cap. 40 · Fisioterapia y dolor",
+          "que_leer": "Definiciones de patología, deterioro, limitación funcional y discapacidad; Figs. 40.2 y 40.3 (modelo bidireccional).",
+          "paginas": [[626, 627]],
+          "minutos": 10,
+          "archivo": "WM40_discapacidad"
+        },
+        {
+          "libro": "SCH",
+          "titulo": "Cap. 1 · Historia del manejo multidisciplinario (inglés)",
+          "que_leer": "Livingston, Bonica, Fordyce, la teoría de la compuerta y el nacimiento de la IASP.",
+          "paginas": [[20, 25]],
+          "minutos": 20,
+          "archivo": "SCH01_historia"
+        },
+        {
+          "libro": "SCH",
+          "titulo": "Cap. 2 · Eficacia y costo-efectividad (inglés)",
+          "que_leer": "Prevalencia (págs. 30–31) y resultados de los programas multidisciplinarios (págs. 42–47).",
+          "paginas": [[30, 31], [42, 47]],
+          "minutos": 15,
+          "archivo": "SCH02_eficacia"
+        },
+        {
+          "libro": "PAR",
+          "titulo": "Paso 1, caps. 2–3 (inglés, para pacientes)",
+          "que_leer": "Cómo explicarle a una persona la diferencia entre dolor agudo y crónico. Leer como modelo de lenguaje, no como fuente de cifras.",
+          "capitulos": [2, 3],
+          "minutos": 15,
+          "archivo": "PAR_paso1_caps2-3"
+        }
+      ],
+      "recursos": [
+        {
+          "titulo": "Raja SN, et al. La definición revisada de dolor de la IASP (2020). Texto completo gratuito.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7680716/"
+        }
+      ],
+      "preguntas": [
+        "¿Qué cambió entre la definición de dolor de 1979 y la de 2020, y por qué importa para una persona que no puede hablar?",
+        "WM (pág. PDF 1211) afirma que el epidemiólogo del dolor estudia en realidad «la epidemiología de la descripción del dolor». ¿Por qué, y qué consecuencia tiene para leer una encuesta?",
+        "Según SCH cap. 1, ¿qué aportó Wilbert Fordyce que no aportaban los bloqueos de John Bonica?"
+      ]
+    }
+  }
+}

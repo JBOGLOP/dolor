@@ -34,6 +34,7 @@ citarlas. Ojo: en RAM el algoritmo de biorretroalimentación se titula «Biofeed
 ```
 index.html               Portal: lee datos/temario.json
 datos/temario.json       16 semanas; "estado": "pendiente" | "publicada"
+datos/lecturas.json      Lecturas de la parte B por semana (libro, páginas PDF, minutos, preguntas)
 assets/css/estilo.css    Estilo común
 assets/img/sNN/          Imágenes PUBLICABLES (esquemas propios redibujados)
 semanas/sNN/             Material de cada semana (ver semanas/README.md)
@@ -41,7 +42,9 @@ prompt/                  Prompt maestro y anexos
 herramientas/rutas.py    Localiza los libros -> config/rutas_locales.json (local)
 herramientas/figuras.py  Busca texto/figuras en un libro y extrae páginas a PNG
 herramientas/verificar_anexo.py  Comprueba figuras y páginas del Anexo A contra los PDF
-privado/                 Recortes de los libros y borradores (NO se sube)
+herramientas/lecturas.py Extrae las lecturas de la parte B a privado/lecturas/ (PDF + índice local)
+privado/                 Recortes, lecturas extraídas y borradores (NO se sube)
+privado/lecturas/index.html  Accesos rápidos a las lecturas (atajo en el escritorio de Jorge)
 ```
 
 ## Libros (locales, nunca en Git)
@@ -68,6 +71,8 @@ El repositorio y el sitio son **públicos**. Por eso:
 - Nada inventado: referencias, DOI, figuras, páginas y cifras verificadas o marcadas
   «[verificar …]».
 - Al publicar una semana: crear `semanas/sNN/index.html` y cambiar su `estado` a `"publicada"`
-  en `datos/temario.json`.
+  en `datos/temario.json`. Agregar sus lecturas de la parte B a `datos/lecturas.json` y correr
+  `python herramientas/lecturas.py N` (deja el paquete en `privado/lecturas/sNN/`). En EPUB (PAR)
+  se indican capítulos, no páginas: la herramienta los ubica por el texto «CHAPTER n».
 - Python: usar `python` (3.14) con PyMuPDF (`import pymupdf`). En la consola usar
   `PYTHONIOENCODING=utf-8` si salen errores de codificación.
