@@ -10,7 +10,7 @@
     {"nombre": "Rehabilitación interdisciplinaria", "semanas": [16]}
   ],
   "semanas": [
-    {"n": 1, "tema": "Fundamentos del dolor crónico", "competencias": ["C1", "C2", "C8"], "practica": "Clasificar 6 casos por CIE-11 y mecanismo predominante", "lecturas": "WM 76, 58, 40; SCH 1–2; PAR paso 1", "estado": "publicada"},
+    {"n": 1, "tema": "Fundamentos del dolor crónico", "competencias": ["C1", "C2", "C8"], "practica": "Clasificar 6 casos por CIE-11 y mecanismo predominante", "lecturas": "WM6 16, 42, 61; WM 40; SCH 1–2; PAR paso 1", "estado": "publicada"},
     {"n": 2, "tema": "Neurobiología I: del nociceptor al asta dorsal", "competencias": ["C1", "C4"], "practica": "«Del mecanismo al fármaco»: ubicar 8 fármacos en su blanco de la vía", "lecturas": "WM 1–4", "estado": "pendiente"},
     {"n": 3, "tema": "Neurobiología II: sensibilización central y modulación", "competencias": ["C1", "C3"], "practica": "Examen sensitivo de cabecera entre pares", "lecturas": "WM 5–7, 11; PAR 8–9", "estado": "pendiente"},
     {"n": 4, "tema": "Evaluación integral", "competencias": ["C2", "C3", "C8"], "practica": "Paciente estandarizado: entrevista, escalas y lista de problemas biopsicosocial", "lecturas": "WM 17, 18, 20; RAM evaluación; SCH 11", "estado": "pendiente"},

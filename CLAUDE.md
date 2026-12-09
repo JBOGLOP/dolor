@@ -49,9 +49,16 @@ privado/lecturas/index.html  Accesos rápidos a las lecturas (atajo en el escrit
 
 ## Libros (locales, nunca en Git)
 
-Carpeta: `G:\Mi unidad\1. UNIVERSIDADES\Dolor\Libros`. Códigos y páginas PDF totales:
-WM 1247 · RAM 326 · GUE 233 · MOI 181 · SCH 300 · AMSK 259 · PAR 212 (EPUB).
+Carpeta: `G:\Mi unidad\1. UNIVERSIDADES\Dolor\Libros` (rutas.py busca también en subcarpetas; Wall y Melzack
+está en `Wall and Melzack’s Textbook of Pain\`). Códigos y páginas PDF totales:
+WM6 1506 · WM 1247 · RAM 326 · GUE 233 · MOI 181 · SCH 300 · AMSK 259 · PAR 212 (EPUB).
 Todos tienen capa de texto. Si cambia la carpeta: `python herramientas/rutas.py "<carpeta>"`.
+
+**WM6** (6.ª ed. en inglés, 2013) es la edición de referencia: no hay 7.ª a diciembre de 2026. **WM** (5.ª ed. en
+español) queda como apoyo en español. La semana 1 ya usa WM6; al construir cada clase siguiente, buscar el capítulo
+equivalente en WM6 (la numeración cambia: epidemiología WM 76 → WM6 16; Fig. 58.1 → Fig. 61-1) y revisar si sus
+autores publicaron después sobre el tema (como en la parte H de `semanas/s01/`). La 6.ª ed. retiró el capítulo de
+fisioterapia (WM 40). En WM6 las figuras se citan «Figure 16-1» y la página PDF difiere de la impresa.
 
 ## Imágenes y derechos (regla del repositorio)
 

@@ -7,7 +7,7 @@ Lee datos/lecturas.json y los libros (config/rutas_locales.json) y deja en priva
     sNN/N_LIBRO_tema.pdf             cada lectura por separado
     sNN/N_LIBRO_tema_completo.pdf    capítulo completo, cuando la lectura lo ofrece como opcional
 
-Cada PDF lleva marcadores y conserva la numeración del libro: el visor muestra «WM 1210»,
+Cada PDF lleva marcadores y conserva la numeración del libro: el visor muestra «WM6 342»,
 la misma página PDF que citan la clase y el Anexo A.
 
 Además copia los PDF de cada semana a Google Drive, junto a los libros:
@@ -192,12 +192,12 @@ a { color: #2d5f9a; }
 
 
 def portada(dest: pymupdf.Document, n: int, tema: str, semana: dict, filas: list[dict]) -> None:
-    total = sum(f["minutos"] for f in filas)
+    total = sum(f["minutos"] for f in filas if not f.get("opcional"))
     e = html.escape
     tabla = "".join(
         f"<tr><td>{i}</td><td><b>{e(f['libro'])}</b> · {e(f['titulo'])}</td>"
         f"<td>{e(f['que_leer'])}</td><td>{e(f['paginas_txt'])}</td>"
-        f"<td class='num'>{f['minutos']}</td></tr>"
+        f"<td class='num'>{'opc.' if f.get('opcional') else f['minutos']}</td></tr>"
         for i, f in enumerate(filas, start=1))
     preguntas = "".join(f"<li>{e(p)}</li>" for p in semana.get("preguntas", []))
     recursos = "".join(
@@ -206,11 +206,11 @@ def portada(dest: pymupdf.Document, n: int, tema: str, semana: dict, filas: list
     cuerpo = f"""
 <p class="etq">MAESTRÍA EN DOLOR · PREPARACIÓN PREVIA (AULA INVERTIDA)</p>
 <h1>Semana {n} · {e(tema)}</h1>
-<p class="sub">{len(filas)} lecturas · {total} minutos en total · clase: {e(SITIO)}semanas/s{n:02d}/</p>
+<p class="sub">{sum(1 for f in filas if not f.get('opcional'))} lecturas · {total} minutos en total · clase: {e(SITIO)}semanas/s{n:02d}/</p>
 <table><tr><th>#</th><th>Lectura</th><th>Qué leer</th><th>Páginas</th><th class="num">Min</th></tr>{tabla}</table>
 {"<h2>Preguntas guía</h2><ol>" + preguntas + "</ol>" if preguntas else ""}
-{"<h2>Recurso abierto</h2><ul>" + recursos + "</ul>" if recursos else ""}
-<p class="nota">Las páginas son del archivo PDF del libro: el visor las muestra igual (p. ej., «WM 1210»).
+{"<h2>" + ("Recursos abiertos" if len(semana.get("recursos", [])) > 1 else "Recurso abierto") + "</h2><ul>" + recursos + "</ul>" if recursos else ""}
+<p class="nota">Las páginas son del archivo PDF del libro: el visor las muestra igual (p. ej., «WM6 342»).
 Usa los marcadores del PDF para saltar entre lecturas. Copia de uso personal: no se publica ni se distribuye.
 Generado el {date.today().isoformat()} con herramientas/lecturas.py.</p>
 """
@@ -312,8 +312,8 @@ def indice(espec: dict, temario: dict) -> Path:
                 f"<tr><td><a href='{e(pdf)}'>{e(lec['libro'])} · {e(lec['titulo'])}</a>"
                 f"<div class='peq'>{e(lec['que_leer'])}</div>"
                 f"<div class='peq'>{enlace_libro}{completo}</div></td>"
-                f"<td class='pags'>{e(pags)}</td><td class='num'>{lec['minutos']} min</td></tr>")
-        total = sum(l["minutos"] for l in semana["lecturas"])
+                f"<td class='pags'>{e(pags)}</td><td class='num'>{'opcional' if lec.get('opcional') else str(lec['minutos']) + ' min'}</td></tr>")
+        total = sum(l["minutos"] for l in semana["lecturas"] if not l.get("opcional"))
         recursos = "".join(f"<li><a href='{e(r['url'])}'>{e(r['titulo'])}</a></li>"
                            for r in semana.get("recursos", []))
         preguntas = "".join(f"<li>{e(p)}</li>" for p in semana.get("preguntas", []))
@@ -325,10 +325,10 @@ def indice(espec: dict, temario: dict) -> Path:
         bloques.append(f"""
 <section class="semana" id="s{n:02d}">
   <h2>Semana {n} · {e(temas.get(n, ''))}</h2>
-  <p class="meta">{len(semana['lecturas'])} lecturas · {total} minutos de preparación previa</p>
+  <p class="meta">{sum(1 for l in semana['lecturas'] if not l.get('opcional'))} lecturas · {total} minutos de preparación previa</p>
   {boton}<a class="boton sec" href="{SITIO}semanas/s{n:02d}/#b">Ver la clase en el sitio</a>
   <table><tr><th>Lectura</th><th>Páginas PDF</th><th class="num">Tiempo</th></tr>{''.join(filas)}</table>
-  {"<h3>Recurso abierto</h3><ul class='lista'>" + recursos + "</ul>" if recursos else ""}
+  {"<h3>" + ("Recursos abiertos" if len(semana.get("recursos", [])) > 1 else "Recurso abierto") + "</h3><ul class='lista'>" + recursos + "</ul>" if recursos else ""}
   {"<h3>Preguntas guía</h3><ol>" + preguntas + "</ol>" if preguntas else ""}
 </section>""")
 

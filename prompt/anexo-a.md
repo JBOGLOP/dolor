@@ -2,16 +2,19 @@
 
 Este anexo indica, para cada semana, qué leer y qué imágenes usar. Todas las páginas son del archivo PDF. En RAM, cada capítulo trae un algoritmo de decisión en la página indicada.
 
+**WM6** es la 6.ª edición en inglés de Wall y Melzack (2013), la más reciente; **WM** es la 5.ª edición en español (2006). La semana 1 ya está actualizada a WM6; las semanas 2 a 16 siguen en WM hasta que se revise cada una.
+
 ## Semana 1 – Fundamentos del dolor crónico
 
-**Lecturas:** WM cap. 76, Epidemiología del dolor (pp. 1210–1226); WM cap. 40 (pp. 623–637, solo modelos de discapacidad); SCH cap. 1, historia (pp. 16–29) y cap. 2, eficacia y costo-efectividad (pp. 30–53); PAR paso 1, caps. 2–3.
+**Lecturas:** WM6 cap. 16, Epidemiology of Pain (pp. 342–362); WM6 cap. 42, enfoque cognitivo-conductual (pp. 808–820, la perspectiva en 808–810); WM cap. 40 (pp. 623–637, solo modelos de discapacidad: la 6.ª ed. no lo incluye); SCH cap. 1, historia (pp. 16–29) y cap. 2, eficacia y costo-efectividad (pp. 30–53); PAR paso 1, caps. 2–3. Equivalentes en español de WM6: WM cap. 76 (pp. 1210–1226) y cap. 58.
 
 | Libro | Figura o algoritmo | Pág. PDF | Qué muestra y para qué usarla |
 | --- | --- | --- | --- |
-| WM | Fig. 58.1 | 917 | Términos del dolor nociceptivo y neuropático. Base para añadir el nociplástico (IASP 2017) |
-| WM | Fig. 76.1 | 1212 | Prevalencia de síntomas de dolor en un mes. Abre la discusión sobre carga de enfermedad |
-| WM | Fig. 76.2 | 1212 | Prevalencia de migraña por sexo y edad (Norteamérica). Contrastar con datos colombianos actuales |
-| WM | Fig. 40.3 | 627 | Mecanismos del dolor, del tejido y psicosociales en el modelo bidireccional de discapacidad. Modelo biopsicosocial |
+| WM6 | Fig. 61-1 | 1151 | Términos del dolor: normal, inflamatorio y neuropático (Devor). Base para añadir el nociplástico (IASP 2017). Es la Fig. 58.1 de WM (pág. 917) |
+| WM6 | Fig. 16-1 | 344 | Prevalencia de dolor crónico (al menos 6 meses) por edad y sexo, EE. UU. (Johannes 2010) |
+| WM6 | Fig. 16-2 | 344 | Dolor crónico por localización, Europa e Israel (Breivik 2006). Reemplaza la Fig. 76.1 de WM |
+| WM6 | Fig. 16-3 | 345 | Prevalencia de migraña y cefalea por edad y sexo, Europa (Stovner 2006). Reemplaza la Fig. 76.2 de WM |
+| WM | Fig. 40.3 | 627 | Mecanismos del dolor, del tejido y psicosociales en el modelo bidireccional de discapacidad. Modelo biopsicosocial (la 6.ª ed. no lo incluye) |
 
 ## Semana 2 – Neurobiología I: del nociceptor al asta dorsal
 

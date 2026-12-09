@@ -18,7 +18,8 @@ SALIDA = RAIZ / "config" / "rutas_locales.json"
 
 # Código del prompt maestro -> fragmento que identifica el archivo
 CODIGOS = {
-    "WM": "Wall y Melzack",
+    "WM": "Wall y Melzack",              # 5.ª ed. en español (2006/2007): Anexo A, semanas 2 a 16
+    "WM6": "Textbook of Pain",           # 6.ª ed. en inglés (2013), la más reciente: semana 1 en adelante
     "RAM": "Toma de Decisiones en el Tratamiento del Dolor",
     "GUE": "Infiltraciones Ecoguiadas",
     "MOI": "Manual del dolor",
@@ -43,7 +44,8 @@ def main() -> None:
     if not carpeta.is_dir():
         sys.exit(f"No encuentro la carpeta de libros: {carpeta}")
 
-    archivos = sorted(p for p in carpeta.iterdir() if p.suffix.lower() in {".pdf", ".epub"})
+    # Busca también en subcarpetas (p. ej. «Wall and Melzack’s Textbook of Pain/»)
+    archivos = sorted(p for p in carpeta.rglob("*") if p.is_file() and p.suffix.lower() in {".pdf", ".epub"})
     libros = {}
     for codigo, clave in CODIGOS.items():
         # Si hay duplicados (p. ej. «(1).pdf»), se queda con el nombre más corto
