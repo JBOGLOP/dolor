@@ -2,8 +2,8 @@
 
 Uso:  python herramientas/verificar_anexo.py [--semana N]
 
-- Figuras y tablas numeradas (WM, WM6, BEN, GUE): busca «Fig. X.Y», «Figure X-Y» o «TABLE X–Y» en la página indicada (±1) y, si no está,
-  dice en qué página del PDF aparece su leyenda.
+- Figuras y tablas numeradas (WM, WM6, BON, BEN, GUE, FUN, PENG, DIW, VZ, HAY…): busca «Fig. X.Y», «Figure X-Y»,
+  «FIGURE X.Y», «TABLE X–Y» o «Tabela X.Y» en la página indicada (±1) y, si no está, dice en qué página del PDF aparece su leyenda.
 - Algoritmos de RAM y fichas de MOI: comprueba que la página exista y que contenga
   alguna palabra clave del nombre (verificación aproximada; revisar a ojo los «?»).
 """
@@ -32,7 +32,7 @@ def norm(s: str) -> str:
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
-def filas():
+def filas(codigos: set[str]):
     semana = None
     for linea in ANEXO.read_text(encoding="utf-8").splitlines():
         m = re.match(r"## Semana (\d+)", linea)
@@ -40,7 +40,7 @@ def filas():
             semana = int(m.group(1))
             continue
         celdas = [c.strip() for c in linea.strip().strip("|").split("|")]
-        if len(celdas) == 4 and celdas[0] in {"WM", "WM6", "BEN", "RAM", "GUE", "MOI", "SCH", "AMSK"}:
+        if len(celdas) == 4 and celdas[0] in codigos:
             yield semana, *celdas
 
 
@@ -62,13 +62,13 @@ def main() -> None:
     cache: dict[str, list[str]] = {}
     problemas = 0
 
-    for semana, libro, item, pags, _ in filas():
+    for semana, libro, item, pags, _ in filas(set(libros)):
         if args.semana and semana != args.semana:
             continue
         doc = docs.setdefault(libro, pymupdf.open(libros[libro]["ruta"]))
         paginas = paginas_de(pags)
         figs = re.findall(r"(\d+[.-]\d+)", item) if item.startswith(("Fig", "Tabla")) else []
-        tipo, prefijo = ("Tabla", r"(?:Tabla|Table)") if item.startswith("Tabla") else ("Fig.", r"Fig(?:ura|ure)?\.?")
+        tipo, prefijo = ("Tabla", r"(?:Tabla|Table|Tabela)") if item.startswith("Tabla") else ("Fig.", r"Fig(?:ura|ure)?\.?")
 
         if figs:
             for i, fig in enumerate(figs):

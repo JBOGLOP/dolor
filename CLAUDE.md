@@ -52,8 +52,12 @@ privado/guias/sNN/       Guías de lectura en español escritas por nosotros (fu
 
 Carpeta: `G:\Mi unidad\1. UNIVERSIDADES\Dolor\Libros` (rutas.py busca también en subcarpetas; Wall y Melzack
 está en `Wall and Melzack’s Textbook of Pain\`). Códigos y páginas PDF totales:
-WM6 1506 · WM 1247 · BEN 685 · RAM 326 · GUE 233 · MOI 181 · SCH 300 · AMSK 259 · PAR 212 (EPUB).
-Todos tienen capa de texto. Si cambia la carpeta: `python herramientas/rutas.py "<carpeta>"`.
+principal: WM6 1506 · BON 6053 · WM 1247 · BEN 685 · RAM 326 · GUE 233 · MOI 181 · SCH 300 · AMSK 259 · PAR 212 (EPUB) ·
+FUN 346 · PENG 360 · DIW 1550 · VZ 238 · HAY 457; complementaria (prompt, sección 4): VAD · ASS · RUS · FIL · ROM ·
+JOS · JOSA · ODD · TS · BPI · INS · ROT · GES · CUR · SBA · SBAG · FIPP · ANT · KOV.
+Todos tienen capa de texto salvo JOSA (escaneado). Si cambia la carpeta: `python herramientas/rutas.py "<carpeta>"`.
+Si Jorge agrega libros, darles código en `CODIGOS` de rutas.py (admite varios fragmentos del nombre: PENG se llama
+«Sem título.pdf»), clasificarlos en la sección 4 del prompt y mapearlos en el Anexo A como se hizo el 2026-12-09.
 
 **WM6** (6.ª ed. en inglés, 2013) es la edición de referencia: no hay 7.ª a diciembre de 2026. **WM** (5.ª ed. en
 español) queda como apoyo en español. La semana 1 ya usa WM6; al construir cada clase siguiente, buscar el capítulo
@@ -64,6 +68,12 @@ fisioterapia (WM 40). En WM6 las figuras se citan «Figure 16-1» y la página P
 **BEN** (*Essentials of Pain Medicine*, Benzon, Raja et al.) es la 3.ª ed. (2011); existen la 4.ª (2018) y la 5.ª
 (2026). Si Jorge consigue la 5.ª, rehacer el mapeo de BEN en el Anexo A. Es material clínico e intervencionista de 2011: sus dosis
 y guías van con «Antes / Hoy». Leyendas «FIGURE 4-1» y «TABLE 4–1» (guion largo); en el anexo se escriben «Fig. 4-1» y «Tabla 4-1».
+
+**BON** (*Bonica's Management of Pain*, Ballantyne, Fishman y Rathmell) es la 5.ª ed. (2019), el tratado más reciente de la
+biblioteca; existe la 6.ª (2026). Al construir cada clase, leer su capítulo junto al de WM6 (el Anexo A ya los asigna) y
+preferir el más reciente en lo clínico. Es una conversión de libro electrónico: 6.053 páginas PDF cortas; leyendas
+«FIGURE 2.1» y «TABLE 2.4» (en el anexo, «Fig. 2.1» y «Tabla 2.4»). FIPP es una traducción automática al portugués: citar
+el original en inglés. ROT y GES son patrocinados por laboratorios; KOV y ROM, solo para lectura crítica.
 
 ## Imágenes y derechos (regla del repositorio)
 

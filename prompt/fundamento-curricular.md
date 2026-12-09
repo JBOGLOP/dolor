@@ -26,7 +26,7 @@ El temario sigue la estructura común de los posgrados de medicina del dolor que
 
 ## Fuera del alcance de este semestre
 
-Dolor oncológico, dolor pediátrico y dolor agudo perioperatorio. Los planes revisados los tratan como asignaturas propias; WM (caps. 69–73) y RAM tienen material para un segundo semestre.
+Dolor oncológico, dolor pediátrico y dolor agudo perioperatorio. Los planes revisados los tratan como asignaturas propias; WM (caps. 69–73), BON (caps. 41–54) y RAM tienen material para un segundo semestre; SBA (parte II) sirve para cuidados paliativos.
 
 ## Fuentes de la regla de actualización
 
