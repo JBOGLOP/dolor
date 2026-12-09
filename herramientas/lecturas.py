@@ -6,6 +6,13 @@ Lee datos/lecturas.json y los libros (config/rutas_locales.json) y deja en priva
     sNN/SNN_paquete.pdf              portada (qué leer, minutos, preguntas guía) + todas las lecturas
     sNN/N_LIBRO_tema.pdf             cada lectura por separado
     sNN/N_LIBRO_tema_completo.pdf    capítulo completo, cuando la lectura lo ofrece como opcional
+    sNN/N_LIBRO_tema_ES-publicada.pdf  versión publicada en español, si la hay ("espanol" en lecturas.json)
+    sNN/N_LIBRO_tema_guia-ES.html|pdf  guía de lectura en español, si existe privado/guias/sNN/LIBRO_tema.html
+    sNN/SNN_guias-ES.pdf             todas las guías de la semana en un PDF
+
+Las guías son resúmenes propios en español (no traducciones: los libros tienen derechos de autor).
+Se escriben a mano en privado/guias/sNN/<archivo>.html (solo el cuerpo, desde <h1>); esta
+herramienta les pone encabezado, estilo y aviso, y las convierte en HTML y PDF.
 
 Cada PDF lleva marcadores y conserva la numeración del libro: el visor muestra «WM6 342»,
 la misma página PDF que citan la clase y el Anexo A.
@@ -28,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
 import re
@@ -45,13 +53,14 @@ CONFIG = RAIZ / "config" / "rutas_locales.json"
 LECTURAS = RAIZ / "datos" / "lecturas.json"
 TEMARIO = RAIZ / "datos" / "temario.json"
 SALIDA = RAIZ / "privado" / "lecturas"
+GUIAS = RAIZ / "privado" / "guias"
 SITIO = "https://jboglop.github.io/dolor/"
 
 # En los EPUB la paginación depende del formato: los capítulos se ubican por el texto
 # con que empieza la página («CHAPTER 2 …»). El índice interno del EPUB no es fiable.
 INICIO_SECCION = re.compile(r"^(CHAPTER|STEP|EPILOGUE|ENDNOTES)\b")
 INICIO_CAPITULO = re.compile(r"^CHAPTER (\d+)\b")
-GENERADO = re.compile(r"^(\d+_.+|S\d\d_paquete)\.pdf$")
+GENERADO = re.compile(r"^(\d+_.+|S\d\d_paquete|S\d\d_guias-ES)\.(pdf|html)$")
 
 _abiertos: dict[str, pymupdf.Document] = {}
 
@@ -203,11 +212,20 @@ def portada(dest: pymupdf.Document, n: int, tema: str, semana: dict, filas: list
     recursos = "".join(
         f"<li>{e(r['titulo'])}<br/><a href='{e(r['url'])}'>{e(r['url'])}</a></li>"
         for r in semana.get("recursos", []))
+    espanol = []
+    if any(f.get("guia") for f in filas):
+        espanol.append(f"guías de lectura propias en S{n:02d}_guias-ES.pdf (resúmenes, no traducciones)")
+    publicadas = [str(f["n"]) for f in filas if f.get("espanol_pdf")]
+    if publicadas:
+        espanol.append(f"versión publicada en español de la{'s' if len(publicadas) > 1 else ''} "
+                       f"lectura{'s' if len(publicadas) > 1 else ''} {' y '.join(publicadas)} (archivos *_ES-publicada.pdf)")
+    en_espanol = f"<p><b>En español:</b> {'; '.join(espanol)}.</p>" if espanol else ""
     cuerpo = f"""
 <p class="etq">MAESTRÍA EN DOLOR · PREPARACIÓN PREVIA (AULA INVERTIDA)</p>
 <h1>Semana {n} · {e(tema)}</h1>
 <p class="sub">{sum(1 for f in filas if not f.get('opcional'))} lecturas · {total} minutos en total · clase: {e(SITIO)}semanas/s{n:02d}/</p>
 <table><tr><th>#</th><th>Lectura</th><th>Qué leer</th><th>Páginas</th><th class="num">Min</th></tr>{tabla}</table>
+{en_espanol}
 {"<h2>Preguntas guía</h2><ol>" + preguntas + "</ol>" if preguntas else ""}
 {"<h2>" + ("Recursos abiertos" if len(semana.get("recursos", [])) > 1 else "Recurso abierto") + "</h2><ul>" + recursos + "</ul>" if recursos else ""}
 <p class="nota">Las páginas son del archivo PDF del libro: el visor las muestra igual (p. ej., «WM6 342»).
@@ -216,6 +234,81 @@ Generado el {date.today().isoformat()} con herramientas/lecturas.py.</p>
 """
     pag = dest.new_page(width=612, height=792)  # carta
     pag.insert_htmlbox(pymupdf.Rect(50, 50, 562, 752), cuerpo, css=CSS_PORTADA)
+
+
+CSS_GUIA = """
+* { font-family: sans-serif; }
+body { font-size: 10.5pt; line-height: 1.4; color: #1f2328; }
+.etq { font-size: 8pt; color: #b4432f; font-weight: bold; letter-spacing: 1pt; margin: 0; }
+h1 { font-size: 17pt; margin: 4pt 0 2pt 0; }
+.sub { color: #5d6470; margin: 0 0 6pt 0; font-size: 9.5pt; }
+.aviso { font-size: 8.5pt; color: #5d6470; margin: 4pt 0 6pt 0; }
+.es { font-size: 9pt; background-color: #f1ede6; padding: 4pt 6pt; margin: 4pt 0 8pt 0; }
+h2 { font-size: 12.5pt; margin: 12pt 0 4pt 0; color: #b4432f; }
+h3 { font-size: 10.5pt; margin: 8pt 0 3pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+th, td { border: 0.6pt solid #c9c4ba; padding: 3pt 5pt; vertical-align: top; text-align: left; font-size: 9.5pt; }
+th { border-bottom: 1.2pt solid #b4432f; }  /* sin fondo: MuPDF lo repite en la página siguiente si la tabla se parte */
+li { margin-bottom: 2pt; }
+"""
+
+
+def cuerpo_guia(fragmento: str, n: int, fila: dict) -> str:
+    """Encabezado, aviso y versión en español alrededor de la guía escrita a mano."""
+    if "</h1>" not in fragmento:
+        sys.exit(f"La guía de {fila['archivo']} debe empezar con un <h1>.")
+    e = html.escape
+    sub = f"{e(fila['libro'])} · {e(fila['titulo'])} · {e(fila['paginas_txt'])}"
+    sub += "" if fila.get("opcional") else f" · {fila['minutos']} min"
+    cabeza = (f"<p class='sub'>{sub}</p>"
+              "<p class='aviso'>Guía de lectura del equipo docente, en español. Es un resumen propio, "
+              "no una traducción: el detalle está en el original. Uso personal: no se publica ni se distribuye.</p>")
+    if "espanol" in fila:
+        es = fila["espanol"]
+        pags = texto_paginas(fusionar([list(r) for r in es["paginas"]]))
+        cabeza += (f"<p class='es'><b>Versión publicada en español:</b> {e(es['libro'])} · {e(es['titulo'])}, "
+                   f"{e(pags)} (archivo {e(fila['espanol_pdf'])}).</p>")
+    etq = f"<p class='etq'>GUÍA DE LECTURA EN ESPAÑOL · SEMANA {n} · LECTURA {fila['n']}</p>"
+    pie = f"<p class='aviso'>Generado el {date.today().isoformat()} con herramientas/lecturas.py.</p>"
+    return etq + fragmento.replace("</h1>", "</h1>" + cabeza, 1) + pie
+
+
+def pagina_guia(cuerpo: str, titulo: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(titulo)}</title>
+<style>{CSS_GUIA}
+body {{ max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font-size: 11pt; }}
+</style>
+</head>
+<body>
+{cuerpo}
+</body>
+</html>
+"""
+
+
+def html_a_pdf(cuerpo: str, ruta: Path, titulo: str) -> None:
+    """Convierte la guía en un PDF tamaño carta, con tantas páginas como haga falta."""
+    buf = io.BytesIO()
+    escritor = pymupdf.DocumentWriter(buf)
+    hoja = pymupdf.paper_rect("letter")
+    historia = pymupdf.Story(html=cuerpo, user_css=CSS_GUIA)
+    mas = True
+    while mas:
+        dispositivo = escritor.begin_page(hoja)
+        mas, _ = historia.place(hoja + (50, 50, -50, -50))
+        historia.draw(dispositivo)
+        escritor.end_page()
+    escritor.close()
+    doc = pymupdf.open("pdf", buf.getvalue())
+    for i, pag in enumerate(doc, start=1):
+        pag.insert_text((50, hoja.height - 22), f"{titulo} · pág. {i} de {doc.page_count}",
+                        fontsize=7, color=(0.45, 0.45, 0.45))
+    guardar(doc, ruta, titulo, [[1, titulo, 1]], [])
 
 
 def extraer_semana(n: int, semana: dict, tema: str) -> list[dict]:
@@ -246,8 +339,27 @@ def extraer_semana(n: int, semana: dict, tema: str) -> list[dict]:
             insertar(dest, codigo, [[a, b]], f"{codigo} · {lectura['titulo']} (completo)", 1, toc, etq)
             guardar(dest, carpeta / fila["completo_pdf"],
                     f"S{n:02d} · {codigo} · {lectura['titulo']} (completo)", toc, etq)
+
+        extras = ""
+        if "espanol" in lectura:  # versión publicada en español (otro libro de la biblioteca)
+            es = lectura["espanol"]
+            fila["espanol_pdf"] = f"{i}_{lectura['archivo']}_ES-publicada.pdf"
+            dest, toc, etq = pymupdf.open(), [], []
+            insertar(dest, es["libro"], fusionar([list(r) for r in es["paginas"]]),
+                     f"{es['libro']} · {es['titulo']}", 1, toc, etq)
+            guardar(dest, carpeta / fila["espanol_pdf"], f"S{n:02d} · {es['libro']} · {es['titulo']}", toc, etq)
+            extras += " + versión publicada en español"
+
+        fuente = GUIAS / f"s{n:02d}" / f"{lectura['archivo']}.html"
+        if fuente.exists():  # guía de lectura propia, en español
+            fila["guia"] = f"{i}_{lectura['archivo']}_guia-ES"
+            cuerpo = cuerpo_guia(fuente.read_text(encoding="utf-8"), n, fila)
+            (carpeta / f"{fila['guia']}.html").write_text(
+                pagina_guia(cuerpo, f"Guía en español · {codigo} · {lectura['titulo']}"), encoding="utf-8")
+            html_a_pdf(cuerpo, carpeta / f"{fila['guia']}.pdf", f"S{n:02d} · Guía {i} · {codigo}")
+            extras += " + guía en español"
         filas.append(fila)
-        print(f"  {fila['archivo_pdf']:<34} {codigo} {txt}")
+        print(f"  {fila['archivo_pdf']:<34} {codigo} {txt}{extras}")
 
     dest, toc, etq = pymupdf.open(), [], []
     portada(dest, n, tema, semana, filas)
@@ -257,6 +369,15 @@ def extraer_semana(n: int, semana: dict, tema: str) -> list[dict]:
         insertar(dest, f["libro"], f["rangos"], f"{f['n']}. {f['libro']} · {f['titulo']}", 1, toc, etq)
     guardar(dest, carpeta / f"S{n:02d}_paquete.pdf", f"Semana {n} · {tema} · lecturas", toc, etq)
     print(f"  S{n:02d}_paquete.pdf{'':<20} portada + {len(filas)} lecturas, {dest.page_count} págs.")
+
+    con_guia = [f for f in filas if f.get("guia")]
+    if con_guia:
+        dest, toc = pymupdf.open(), []
+        for f in con_guia:
+            toc.append([1, f"{f['n']}. {f['libro']} · {f['titulo']}", dest.page_count + 1])
+            dest.insert_pdf(pymupdf.open(carpeta / f"{f['guia']}.pdf"))
+        guardar(dest, carpeta / f"S{n:02d}_guias-ES.pdf", f"Semana {n} · {tema} · guías de lectura en español", toc, [])
+        print(f"  S{n:02d}_guias-ES.pdf{'':<19} {len(con_guia)} guías en español, {dest.page_count} págs.")
     return filas
 
 
@@ -280,6 +401,8 @@ td a:hover, .lista a:hover { text-decoration: underline; }
 h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
 .lista a { color: var(--acento); }
 .falta { color: var(--acento); font-weight: 600; }
+.peq.es { margin-top: .2rem; }
+.peq.es a { color: var(--acento); font-weight: 600; }
 """
 
 
@@ -308,10 +431,20 @@ def indice(espec: dict, temario: dict) -> Path:
                 pags = texto_paginas(fusionar([list(r) for r in lec["paginas"]]))
             else:
                 pags = "caps. " + ", ".join(str(c) for c in lec["capitulos"])
+            espanol = []
+            guia = f"s{n:02d}/{i}_{lec['archivo']}_guia-ES"
+            if (SALIDA / f"{guia}.html").exists():
+                espanol.append(f"<a href='{e(guia)}.html'>guía de lectura</a> "
+                               f"(<a href='{e(guia)}.pdf'>PDF</a>)")
+            if "espanol" in lec and (carpeta / f"{i}_{lec['archivo']}_ES-publicada.pdf").exists():
+                es = lec["espanol"]
+                espanol.append(f"<a href='s{n:02d}/{i}_{e(lec['archivo'])}_ES-publicada.pdf'>versión publicada</a> "
+                               f"({e(es['libro'])}, {e(texto_paginas(fusionar([list(r) for r in es['paginas']])))})")
+            en_espanol = (f"<div class='peq es'>En español: {' · '.join(espanol)}</div>" if espanol else "")
             filas.append(
                 f"<tr><td><a href='{e(pdf)}'>{e(lec['libro'])} · {e(lec['titulo'])}</a>"
                 f"<div class='peq'>{e(lec['que_leer'])}</div>"
-                f"<div class='peq'>{enlace_libro}{completo}</div></td>"
+                f"<div class='peq'>{enlace_libro}{completo}</div>{en_espanol}</td>"
                 f"<td class='pags'>{e(pags)}</td><td class='num'>{'opcional' if lec.get('opcional') else str(lec['minutos']) + ' min'}</td></tr>")
         total = sum(l["minutos"] for l in semana["lecturas"] if not l.get("opcional"))
         recursos = "".join(f"<li><a href='{e(r['url'])}'>{e(r['titulo'])}</a></li>"
@@ -320,6 +453,8 @@ def indice(espec: dict, temario: dict) -> Path:
         boton = (f"<a class='boton' href='s{n:02d}/S{n:02d}_paquete.pdf'>Abrir el paquete de la semana (PDF)</a>"
                  if paquete.exists() else
                  f"<p class='falta'>Sin extraer: corre  python herramientas/lecturas.py {n}</p>")
+        if (carpeta / f"S{n:02d}_guias-ES.pdf").exists():
+            boton += f"<a class='boton sec' href='s{n:02d}/S{n:02d}_guias-ES.pdf'>Guías en español (PDF)</a>"
         if semana.get("drive"):
             boton += f"<a class='boton sec' href='{e(semana['drive'])}'>Carpeta en Google Drive</a>"
         bloques.append(f"""
@@ -348,6 +483,8 @@ def indice(espec: dict, temario: dict) -> Path:
   <p class="bajada">Extraídas de los libros con <code>herramientas/lecturas.py</code>. Cada semana tiene un paquete
   (portada con qué leer y preguntas guía, más todas las lecturas) y cada lectura por separado.
   En el visor, la numeración de páginas es la del libro.</p>
+  <p class="bajada">«En español»: guías de lectura escritas por el equipo docente (resúmenes propios, no
+  traducciones) y, cuando existe, la versión publicada en español del mismo capítulo.</p>
 </div></header>
 <main class="envoltura">
 {''.join(bloques)}

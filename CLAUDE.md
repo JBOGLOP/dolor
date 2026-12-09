@@ -45,6 +45,7 @@ herramientas/verificar_anexo.py  Comprueba figuras y páginas del Anexo A contra
 herramientas/lecturas.py Extrae las lecturas de la parte B a privado/lecturas/ (PDF + índice local)
 privado/                 Recortes, lecturas extraídas y borradores (NO se sube)
 privado/lecturas/index.html  Accesos rápidos a las lecturas (atajo en el escritorio de Jorge)
+privado/guias/sNN/       Guías de lectura en español escritas por nosotros (fuente de las *_guia-ES)
 ```
 
 ## Libros (locales, nunca en Git)
@@ -90,5 +91,13 @@ El repositorio y el sitio son **públicos**. Por eso:
   de esa carpeta, ponerlo como `"drive"` en `datos/lecturas.json` y en el recuadro «Para el
   docente» de la parte A de la clase (como en `semanas/s01/`). Revisar que la carpeta no herede
   permisos compartidos.
+- Lecturas en español (para Jorge): por cada lectura en inglés, una **guía de lectura** propia en
+  `privado/guias/sNN/<archivo>.html` (solo el cuerpo, desde `<h1>`): qué dice cada parte con nuestras
+  palabras, datos y figuras clave, vocabulario inglés–español, «Léalo con ojo crítico» y el vínculo con
+  la clase. **No son traducciones**: los capítulos tienen derechos de autor y traducirlos completos los
+  reproduce aunque sea en privado; la guía debe ser bastante más corta que el original y verificarse
+  contra su texto. Si el capítulo existe publicado en español en la biblioteca (casi siempre en WM,
+  5.ª ed.), agregarlo como `"espanol"` en `datos/lecturas.json`. `lecturas.py` genera
+  `N_*_guia-ES.html|pdf`, `SNN_guias-ES.pdf` y `N_*_ES-publicada.pdf`, y los enlaza en el índice privado.
 - Python: usar `python` (3.14) con PyMuPDF (`import pymupdf`). En la consola usar
   `PYTHONIOENCODING=utf-8` si salen errores de codificación.

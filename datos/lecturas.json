@@ -19,7 +19,18 @@
             362
           ],
           "minutos": 20,
-          "archivo": "WM6-16_epidemiologia"
+          "archivo": "WM6-16_epidemiologia",
+          "espanol": {
+            "libro": "WM",
+            "titulo": "Cap. 76 · Epidemiología del dolor (5.ª ed., en español)",
+            "paginas": [
+              [
+                1210,
+                1212
+              ]
+            ],
+            "nota": "Mismos autores, edición anterior: cifras más antiguas que las de WM6."
+          }
         },
         {
           "libro": "WM6",
@@ -32,7 +43,18 @@
             ]
           ],
           "minutos": 10,
-          "archivo": "WM6-42_cognitivo-conductual"
+          "archivo": "WM6-42_cognitivo-conductual",
+          "espanol": {
+            "libro": "WM",
+            "titulo": "Cap. 22 · Abordaje conductual-cognitivo (5.ª ed., en español)",
+            "paginas": [
+              [
+                356,
+                358
+              ]
+            ],
+            "nota": "Turk y Flor, edición anterior; los cuadros 22.1 a 22.5 equivalen a los recuadros 42-1 a 42-5 de WM6."
+          }
         },
         {
           "libro": "SCH",
