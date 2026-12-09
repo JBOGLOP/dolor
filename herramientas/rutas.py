@@ -26,6 +26,7 @@ CODIGOS = {
     "SCH": "Chronic Pain Management Guidelines",
     "AMSK": "Evidence-based management of acute musculoskeletal pain",
     "PAR": "Chronic Pain Rehabilitation",
+    "BEN": "Essentials of Pain Medicine",  # Benzon, Raja et al., 3.ª ed. en inglés (2011)
 }
 
 

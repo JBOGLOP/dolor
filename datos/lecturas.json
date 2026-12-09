@@ -76,6 +76,19 @@
           "archivo": "PAR_paso1_caps2-3"
         },
         {
+          "libro": "BEN",
+          "titulo": "Cap. 3 · Taxonomía: glosario de términos de 2011 (inglés)",
+          "que_leer": "Todo el glosario. Marque las definiciones de dolor, dolor crónico, dolor neuropático y fibromialgia, y compárelas con las de la clase.",
+          "paginas": [
+            [
+              33,
+              35
+            ]
+          ],
+          "minutos": 10,
+          "archivo": "BEN03_glosario"
+        },
+        {
           "libro": "WM",
           "titulo": "Cap. 40 · Fisioterapia y dolor (5.ª ed., en español)",
           "que_leer": "Complemento: definiciones de patología, deterioro, limitación funcional y discapacidad; Figs. 40.2 y 40.3 (modelo bidireccional, que la 6.ª ed. ya no incluye).",
@@ -103,7 +116,8 @@
       "preguntas": [
         "¿Qué cambió entre la definición de dolor de 1979 y la de 2020, y por qué importa para una persona que no puede hablar?",
         "WM6 (cap. 16, pág. PDF 343) afirma que, como el dolor no tiene una prueba de referencia y depende del autorreporte, el epidemiólogo estudia en realidad «la epidemiología del reporte del dolor». ¿Por qué, y qué consecuencia tiene para leer una encuesta?",
-        "Según SCH cap. 1, ¿qué aportó Wilbert Fordyce que no aportaban los bloqueos de John Bonica?"
+        "Según SCH cap. 1, ¿qué aportó Wilbert Fordyce que no aportaban los bloqueos de John Bonica?",
+        "El glosario de BEN (cap. 3, pág. PDF 33) trae dos definiciones distintas de dolor crónico. ¿Cuáles son, y cuál se parece más a la de la CIE-11?"
       ]
     }
   }

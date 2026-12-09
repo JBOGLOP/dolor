@@ -2,7 +2,7 @@
 
 Uso:  python herramientas/verificar_anexo.py [--semana N]
 
-- Figuras (WM, WM6, GUE): busca «Fig. X.Y» (o «Figure X-Y» en WM6) en la página indicada (±1) y, si no está,
+- Figuras y tablas numeradas (WM, WM6, BEN, GUE): busca «Fig. X.Y», «Figure X-Y» o «TABLE X–Y» en la página indicada (±1) y, si no está,
   dice en qué página del PDF aparece su leyenda.
 - Algoritmos de RAM y fichas de MOI: comprueba que la página exista y que contenga
   alguna palabra clave del nombre (verificación aproximada; revisar a ojo los «?»).
@@ -40,7 +40,7 @@ def filas():
             semana = int(m.group(1))
             continue
         celdas = [c.strip() for c in linea.strip().strip("|").split("|")]
-        if len(celdas) == 4 and celdas[0] in {"WM", "WM6", "RAM", "GUE", "MOI", "SCH", "AMSK"}:
+        if len(celdas) == 4 and celdas[0] in {"WM", "WM6", "BEN", "RAM", "GUE", "MOI", "SCH", "AMSK"}:
             yield semana, *celdas
 
 
@@ -67,21 +67,24 @@ def main() -> None:
             continue
         doc = docs.setdefault(libro, pymupdf.open(libros[libro]["ruta"]))
         paginas = paginas_de(pags)
-        figs = re.findall(r"(\d+[.-]\d+)", item) if item.startswith("Fig") else []
+        figs = re.findall(r"(\d+[.-]\d+)", item) if item.startswith(("Fig", "Tabla")) else []
+        tipo, prefijo = ("Tabla", r"(?:Tabla|Table)") if item.startswith("Tabla") else ("Fig.", r"Fig(?:ura|ure)?\.?")
 
         if figs:
             for i, fig in enumerate(figs):
                 p = paginas[min(i, len(paginas) - 1)]
-                patron = re.compile(rf"Fig(?:ura|ure)?\.?\s*{re.escape(fig)}(?!\d)")
+                a, b = re.split(r"[.-]", fig)
+                sep = r"\." if "." in fig else r"\s*[-–]\s*"
+                patron = re.compile(rf"{prefijo}\s*{a}{sep}{b}(?!\d)", re.I)
                 if any(patron.search(texto_pag(doc, q)) for q in (p, p - 1, p + 1)):
                     exacta = bool(patron.search(texto_pag(doc, p)))
-                    print(f"  OK   S{semana:02d} {libro} Fig. {fig} pág. {p}" + ("" if exacta else " (±1)"))
+                    print(f"  OK   S{semana:02d} {libro} {tipo} {fig} pág. {p}" + ("" if exacta else " (±1)"))
                     continue
                 textos = cache.setdefault(libro, [pg.get_text() for pg in doc])
-                leyenda = re.compile(rf"Fig(?:ure)?\.?\s*{re.escape(fig)}\s*[•·.]")
+                leyenda = re.compile(rf"{prefijo}\s*{a}{sep}{b}\s*[•·.]", re.I)
                 donde = [i + 1 for i, t in enumerate(textos) if leyenda.search(t)] or \
                         [i + 1 for i, t in enumerate(textos) if patron.search(t)][:5]
-                print(f"  XX   S{semana:02d} {libro} Fig. {fig} pág. {p}: no aparece; está en {donde or 'no encontrada'}")
+                print(f"  XX   S{semana:02d} {libro} {tipo} {fig} pág. {p}: no aparece; está en {donde or 'no encontrada'}")
                 problemas += 1
         else:
             claves = [w for w in re.findall(r"\w+", norm(item.split(":", 1)[-1])) if w not in VACIAS and len(w) > 3]
