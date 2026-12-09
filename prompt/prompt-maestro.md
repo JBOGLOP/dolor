@@ -57,7 +57,7 @@ Al terminar el semestre, el estudiante será competente en ocho áreas. Cada cla
 | Código | Competencia |
 | --- | --- |
 | C1 | Explica los mecanismos nociceptivo, neuropático y nociplástico, y cómo el dolor agudo se vuelve crónico |
-| C2 | Clasifica el dolor crónico según la IASP y la CIE-11 y formula un diagnóstico biopsicosocial |
+| C2 | Clasifica el dolor crónico según la IASP y la CIE-11, lo registra con su equivalente CIE-10 mientras dure la transición en Colombia, y formula un diagnóstico biopsicosocial |
 | C3 | Hace una evaluación integral con instrumentos validados en español |
 | C4 | Diseña tratamientos farmacológicos racionales y seguros, incluidos opioides y medicamentos de control especial según la norma colombiana |
 | C5 | Indica y coordina intervenciones psicológicas, ejercicio terapéutico y medicina física |
@@ -90,7 +90,7 @@ Los libros son de 2003 a 2020. Úsalos para anatomía, fisiología, técnica, fi
 Contrastes que ya se conocen:
 
 - **Definición de dolor:** la revisada por la IASP en 2020 (Raja et al., *Pain* 2020).
-- **Clasificación:** CIE-11, con dolor crónico primario y secundario (Treede et al., *Pain* 2019), y el término nociplástico (IASP, 2017).
+- **Clasificación:** CIE-11, con dolor crónico primario y secundario (Treede et al., *Pain* 2019), y el término nociplástico (IASP, 2017). Colombia está en transición de la CIE-10 a la CIE-11 (Resoluciones 1442 de 2024 y 1657 de 2025: hasta 36 meses, con CIE-10 y doble codificación; el RIPS de la Resolución 948 de 2026 ya trae campos CIE-11). Por eso, en todo el curso, cada vez que se clasifique un dolor se dan **las dos**: la categoría CIE-11 (cómo se piensa hoy) y el código CIE-10 con que se registra en el RIPS, como contraste y evolución del concepto. Los códigos CIE-10 son los de la OMS, no los de la CIE-10-CM de EE. UU. (no existe G89); se verifican en la tabla de referencia de SISPRO.
 - **Fibromialgia:** criterios ACR 2010/2016. Los puntos dolorosos de 1990 (WM, Fig. 44.1) solo como historia.
 - **Síndrome de dolor regional complejo:** criterios de Budapest, no la estadificación clásica de RAM.
 - **Dolor neuropático:** recomendaciones NeuPSIG 2025 (Soliman et al., *Lancet Neurol* 2025;24:413-28).
@@ -102,7 +102,7 @@ Contrastes que ya se conocen:
 - **Opioides:** guía de los CDC de 2022 (Dowell et al., *MMWR Recomm Rep* 2022) y norma colombiana vigente.
 - **Dolor crónico primario:** guía NICE NG193 (2021).
 - **Procedimientos en pacientes anticoagulados o antiagregados:** guía ASRA/ESRA, 2.ª ed. (Narouze et al., *Reg Anesth Pain Med* 2018) y guía ASIPP 2024.
-- **Colombia:** Resolución 1478 de 2006 (medicamentos de control especial), Resolución 116 de 2026 del Ministerio de Salud (listados de sustancias y medicamentos fiscalizados), Ley 1733 de 2014 (cuidados paliativos) cuando aplique, y cobertura en el Plan de Beneficios o por MIPRES.
+- **Colombia:** Resolución 1478 de 2006 (medicamentos de control especial), Resolución 116 de 2026 del Ministerio de Salud (listados de sustancias y medicamentos fiscalizados), Ley 1733 de 2014 (cuidados paliativos) cuando aplique, cobertura en el Plan de Beneficios o por MIPRES, y codificación CIE-10 y CIE-11 durante la transición (Resolución 1895 de 2001; Resoluciones 1442 de 2024 y 1657 de 2025; RIPS, Resolución 948 de 2026).
 
 Antes de citar una guía, comprueba si hay una versión más reciente. Si no puedes comprobarlo, escribe «\[verificar versión vigente\]» al lado.
 
@@ -215,7 +215,7 @@ El semestre avanza en seis bloques: bases (semanas 1 a 5), farmacología (6 a 8)
 
 | Sem. | Tema | Contenidos clave | Práctica | Lecturas base |
 | --- | --- | --- | --- | --- |
-| 1 | Fundamentos del dolor crónico | Definición IASP 2020 y sus notas; agudo frente a crónico; CIE-11 (primario y secundarios); mecanismos nociceptivo, neuropático y nociplástico; epidemiología mundial y colombiana; carga y discapacidad; modelo biopsicosocial; historia de la medicina del dolor y del equipo interdisciplinario | Clasificar 6 casos por CIE-11 y mecanismo predominante | WM6 16, 42, 61; WM 40; SCH 1–2; PAR paso 1; BEN 3 |
+| 1 | Fundamentos del dolor crónico | Definición IASP 2020 y sus notas; agudo frente a crónico; de la CIE-10 a la CIE-11 (primario y secundarios; transición en Colombia); mecanismos nociceptivo, neuropático y nociplástico; epidemiología mundial y colombiana; carga y discapacidad; modelo biopsicosocial; historia de la medicina del dolor y del equipo interdisciplinario | Clasificar 6 casos por CIE-11 (con su código CIE-10) y mecanismo predominante | WM6 16, 42, 61; WM 40; SCH 1–2; PAR paso 1; BEN 3 |
 | 2 | Neurobiología I: del nociceptor al asta dorsal | Nociceptores C y Aδ; transducción (TRP, canales de sodio Nav1.7/1.8); mediadores inflamatorios; sensibilización periférica; inflamación neurogénica; NGF; láminas de Rexed e interneuronas | «Del mecanismo al fármaco»: ubicar 8 fármacos en su blanco de la vía | WM 1–4; BEN 1–2 |
 | 3 | Neurobiología II: sensibilización central y modulación | Sumación temporal (*wind-up*), potenciación a largo plazo, glia; vías ascendentes; procesamiento cerebral; modulación descendente (sustancia gris periacueductal y bulbo rostral ventromedial); transición de agudo a crónico | Examen sensitivo de cabecera entre pares: alodinia, hiperalgesia, sumación temporal, mapa sensitivo | WM 5–7, 11; PAR 8–9; BEN 1, 35 |
 | 4 | Evaluación integral | Historia del dolor; examen físico y neurológico; banderas rojas y amarillas; escalas (NRS, EVA, BPI, McGill breve); cribado neuropático (DN4, LANSS, painDETECT); función (Oswestry, NDI); sueño; PHQ-9, GAD-7, PCS, TSK; riesgo de opioides (ORT); imágenes, electrodiagnóstico y bloqueos diagnósticos | Paciente estandarizado: entrevista, aplicación de escalas y lista de problemas biopsicosocial | WM 17, 18, 20; RAM evaluación; SCH 11; BEN 4–6, 8–9 |
@@ -258,7 +258,7 @@ Revisa estos diez puntos antes de cada entrega y corrige lo que falle; no los mu
 5. La práctica tiene instrucciones, guía docente y rúbrica.
 6. Las 10 preguntas tienen clave, justificación y referencia.
 7. La clase conecta con la semana anterior y con la siguiente.
-8. El contexto colombiano aparece donde aplica.
+8. El contexto colombiano aparece donde aplica, y todo dolor que se clasifica trae su categoría CIE-11 y su código CIE-10 (transición en Colombia).
 9. Ninguna referencia, figura, página o cifra es inventada.
 10. El cronograma suma exactamente la duración de la sesión.
 

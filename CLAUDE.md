@@ -82,6 +82,10 @@ El repositorio y el sitio son **públicos**. Por eso:
 - Lenguaje centrado en la persona (ver prompt, sección 7).
 - Nada inventado: referencias, DOI, figuras, páginas y cifras verificadas o marcadas
   «[verificar …]».
+- Clasificación: Colombia está en transición de la CIE-10 a la CIE-11 (Res. 1442 de 2024 y 1657 de 2025).
+  Toda clase, taller o evaluación que clasifique un dolor da **las dos**: categoría CIE-11 y código CIE-10
+  para el RIPS, como contraste y evolución (ver prompt, sección 4). Códigos CIE-10 de la OMS (no CIE-10-CM:
+  G89 no existe); se pueden consultar en `https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=R52`.
 - Al publicar una semana: crear `semanas/sNN/index.html` y cambiar su `estado` a `"publicada"`
   en `datos/temario.json`. Agregar sus lecturas de la parte B a `datos/lecturas.json` y correr
   `python herramientas/lecturas.py N` (deja el paquete en `privado/lecturas/sNN/`). En EPUB (PAR)

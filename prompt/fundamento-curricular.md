@@ -35,4 +35,4 @@ Dolor oncológico, dolor pediátrico y dolor agudo perioperatorio. Los planes re
 - [ASIPP 2024 – Perioperative management of antiplatelet and anticoagulant therapy (PubMed)](https://pubmed.ncbi.nlm.nih.gov/39133736/)
 - [Ministerio de Salud – Resolución 116 de 2026, listados de sustancias y medicamentos fiscalizados](https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/8_RESOLUCIONES/RESOLUCIONES%202026/MSPS%20Resolucion%20000116%20de%202026.pdf)
 
-Las demás guías citadas en la sección 4 del prompt (IASP 2020, CIE-11, ACR 2010/2016, Budapest, CDC 2022, NICE NG193, Resolución 1478 de 2006, Ley 1733 de 2014) se dejaron con la instrucción de verificar la versión vigente al preparar cada clase.
+Las demás guías citadas en la sección 4 del prompt (IASP 2020, CIE-11 y la transición desde la CIE-10 en Colombia, ACR 2010/2016, Budapest, CDC 2022, NICE NG193, Resolución 1478 de 2006, Ley 1733 de 2014) se dejaron con la instrucción de verificar la versión vigente al preparar cada clase.
